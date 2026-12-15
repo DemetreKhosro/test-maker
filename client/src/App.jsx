@@ -177,7 +177,7 @@ export default function App() {
   }
 
   const btnPrimary =
-    "rounded-lg bg-emerald-700 px-5 py-2.5 font-semibold text-white hover:bg-emerald-800 cursor-pointer" +
+    "rounded-lg bg-emerald-700 px-5 py-2.5 font-semibold text-white hover:bg-emerald-800 cursor-pointer " +
     "disabled:cursor-wait disabled:opacity-60 dark:bg-emerald-500 dark:text-neutral-900 dark:hover:bg-emerald-400";
   const btnGhost =
     "rounded-lg border border-emerald-700 px-5 py-2.5 font-semibold text-emerald-700 " +
