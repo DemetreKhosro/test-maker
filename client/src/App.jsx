@@ -140,7 +140,7 @@ export default function App() {
 დააბრუნე მხოლოდ JSON: {"title":string,"questions":[{"type":string,"question":string,"options":[4 ვარიანტი ასოების გარეშე, მხოლოდ არჩევითი პასუხებისთვის],"answer":string}]}`;
 
     try {
-      const res = await fetch("/api/generate", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL ?? ""}/api/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt }),
