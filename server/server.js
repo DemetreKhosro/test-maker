@@ -8,31 +8,36 @@ dotenv.config();
 
 const app = express();
 const port = process.env.PORT || 3001;
-
 const anthropic = new Anthropic();
 
-import rateLimit from "express-rate-limit";
-
 app.set("trust proxy", 1);
-app.use("/api/", rateLimit({ windowMs: 60 * 60 * 1000, limit: 20 }));
-
-if (typeof prompt !== "string" || prompt.length > 6000) {
-  return res.status(400).json({ error: "Invalid prompt" });
-}
-
 app.use(
   cors({
     origin: process.env.ALLOWED_ORIGIN || "*",
   })
 );
-app.use(express.json());
+app.use(express.json({ limit: "50kb" }));
+
+app.use(
+  "/api/",
+  rateLimit({
+    windowMs: 60 * 60 * 1000,
+    limit: 20,
+    standardHeaders: true,
+    legacyHeaders: false,
+  })
+);
 
 app.post("/api/generate", async (req, res) => {
   try {
     const { prompt } = req.body;
 
-    if (!prompt) {
+    if (typeof prompt !== "string" || !prompt.trim()) {
       return res.status(400).json({ error: "Prompt is required" });
+    }
+
+    if (prompt.length > 6000) {
+      return res.status(400).json({ error: "Prompt exceeds maximum length" });
     }
 
     const message = await anthropic.messages.create({
@@ -51,10 +56,10 @@ app.post("/api/generate", async (req, res) => {
       .map((block) => block.text)
       .join("\n");
 
-    res.json({ text });
+    return res.json({ text });
   } catch (error) {
     console.error("Claude API error:", error);
-    res.status(500).json({ error: "Failed to generate test" });
+    return res.status(500).json({ error: "Failed to generate test" });
   }
 });
 
