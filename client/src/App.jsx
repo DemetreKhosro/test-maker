@@ -288,7 +288,7 @@ export default function App() {
         )}
       </main>
 
-      <div className="flex justify-center items-center text-[12px] text-gray-600">
+      <div className="flex justify-center items-center text-[12px] text-gray-600 m-2">
         <p>Made by Demetre Khosroshvili</p>
       </div>
     </div>
