@@ -206,7 +206,11 @@ export default function App() {
               <Select value={subject} onChange={setSubject} items={SUBJECTS} />
             </Field>
             <Field label="შეკითხვების რაოდენობა">
-              <Select value={count} onChange={setCount} items={["5", "10", "15", "20", "25", "30"]} />
+              <Select
+                value={count}
+                onChange={setCount}
+                items={Array.from({ length: 10 }, (_, i) => String(i + 1))}
+              />
             </Field>
             <Field label="სირთულე">
               <Select value={diff} onChange={setDiff} items={["მარტივი", "საშუალო", "რთული"]} />
